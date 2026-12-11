@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>UFO no Colégio - AR</title>
+  <!-- Bibliotecas gratuitas de Realidade Aumentada -->
+  <script src="https://aframe.io"></script>
+  <script src="https://githack.com"></script>
+</head>
+
+<body style="margin: 0; overflow: hidden;">
+  <a-scene
+    vr-mode-ui="enabled: false"
+    arjs="sourceType: webcam; videoTexture: true; debugUIEnabled: false;"
+    renderer="antialias: true; alpha: true"
+  >
+    <!-- Câmera com leitor de GPS -->
+    <a-camera gps-camera rotation-reader></a-camera>
+
+    <!-- Entidade principal posicionada no GPS do colégio -->
+    <!-- SUBSTITUA a latitude e longitude abaixo pelas do seu colégio -->
+    
+      <!-- Grupo responsável pela manobra de órbita (voar em círculos) -->
+      
+        <!-- O modelo 3D do UFO deslocado do centro para fazer a curva -->
+        <!-- Ajuste o 'scale' (tamanho) se o UFO ficar muito grande ou pequeno -->
+        
+        
+      
+    
+  </a-scene>
+</body>
+</html>
+
