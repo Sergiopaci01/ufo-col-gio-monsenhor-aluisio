@@ -3,8 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <title>UFO no Colégio - AR</title>
-  <!-- Bibliotecas gratuitas de Realidade Aumentada -->
+  <title>Nave-Mãe UFO - Apresentação AR</title>
   <script src="https://aframe.io"></script>
   <script src="https://githack.com"></script>
 </head>
@@ -13,23 +12,98 @@
   <a-scene
     vr-mode-ui="enabled: false"
     arjs="sourceType: webcam; videoTexture: true; debugUIEnabled: false;"
-    renderer="antialias: true; alpha: true"
+    renderer="antialias: true; alpha: true; logarithmicDepthBuffer: true;"
   >
-    <!-- Câmera com leitor de GPS -->
-    <a-camera gps-camera rotation-reader></a-camera>
+    <!-- Luz ambiente reforçada para visibilidade noturna -->
+    <a-light type="ambient" color="#88ccff" intensity="1.8"></a-light>
 
-    <!-- Entidade principal posicionada no GPS do colégio -->
-    <!-- SUBSTITUA a latitude e longitude abaixo pelas do seu colégio -->
+    <!-- Câmera configurada para enxergar objetos a até 3 km (far: 3000) -->
+    <a-camera gps-camera="maxDistance: 3000" camera="far: 3000" rotation-reader></a-camera>
+
+    <!-- Ponto GPS fixo no colégio (-4.837320, -37.772351) -->
     
-      <!-- Grupo responsável pela manobra de órbita (voar em círculos) -->
       
-        <!-- O modelo 3D do UFO deslocado do centro para fazer a curva -->
-        <!-- Ajuste o 'scale' (tamanho) se o UFO ficar muito grande ou pequeno -->
+      <!-- Grupo principal controlado pelo cronograma de 3 minutos (180 segundos) -->
+      
         
+        <!-- Grupo de inclinação lateral (75% = ~67.5 graus) -->
+        
+          
+          <!-- Modelo 3D em escala gigante (ajuste o scale se o arquivo original for muito grande ou pequeno) -->
+          <a-gltf-model
+            src="ufo.glb"
+            scale="80 80 80"
+            animation="property: rotation; to: 0 360 0; loop: true; dur: 6000; easing: linear"
+          ></a-gltf-model>
+
+          <!-- Luzes potentes proporcionais ao tamanho da nave-mãe -->
+          <a-light type="point" color="#00ff88" intensity="6" distance="500" position="0 20 0"></a-light>
+          <a-light type="point" color="#00ffff" intensity="5" distance="600" position="0 -20 0"></a-light>
+
+          <!-- Feixe de luz gigante visível a 1,5 km -->
+          <a-cone
+            color="#00ff88"
+            radius-bottom="45"
+            radius-top="8"
+            height="120"
+            position="0 -60 0"
+            material="shader: flat; opacity: 0.35; transparent: true; side: double"
+            animation="property: material.opacity; from: 0.15; to: 0.45; dir: alternate; loop: true; dur: 1200"
+          ></a-cone>
+
         
       
     
   </a-scene>
+
+  <script>
+    const naveMae = document.getElementById('nave-mae');
+    const inclinacaoNave = document.getElementById('inclinacao-nave');
+    
+    // Duração total do ciclo: 3 minutos = 180.000 milissegundos
+    const CICLO_TOTAL = 180000; 
+    // Tempo parado no início: 30 segundos = 30.000 milissegundos
+    const TEMPO_PARADO = 30000; 
+    // Tempo das manobras: 150 segundos = 150.000 milissegundos
+    const TEMPO_MANOBRA = CICLO_TOTAL - TEMPO_PARADO; 
+
+    let inicio = performance.now();
+
+    function animarNave(agora) {
+      const tempoDecorrido = (agora - inicio) % CICLO_TOTAL;
+
+      if (tempoDecorrido < TEMPO_PARADO) {
+        // FASE 1 (0s a 30s): Parado no eixo central a 125m de altura, apenas girando
+        naveMae.setAttribute('position', { x: 0, y: 125, z: 0 });
+        inclinacaoNave.setAttribute('rotation', { x: 0, y: 0, z: 0 });
+      } else {
+        // FASE 2 (30s a 180s): Manobras dinâmicas
+        const t = (tempoDecorrido - TEMPO_PARADO) / TEMPO_MANOBRA; // Progresso de 0 a 1
+        const angulo = t * Math.PI * 2; // Uma volta completa de 360 graus
+
+        // Deslocamento lateral de até 300 metros do eixo inicial (órbita ampla)
+        const x = Math.sin(angulo) * 300;
+        const z = (Math.cos(angulo) - 1) * 150; // Mantém o trajeto visível na frente/lados
+
+        // Variação de altura suave entre 50m e 200m (centro em 125m + variação de 75m)
+        const y = 125 + Math.sin(angulo * 2) * 75;
+
+        naveMae.setAttribute('position', { x: x, y: y, z: z });
+
+        // Inclinação lateral de 75% (aprox. 67.5 graus) durante 10% do tempo da manobra (entre 45% e 55%)
+        let roll = 0;
+        if (t >= 0.45 && t <= 0.55) {
+          const progressoInclinacao = (t - 0.45) / 0.10; // 0 a 1 dentro dos 10%
+          roll = Math.sin(progressoInclinacao * Math.PI) * 67.5;
+        }
+
+        inclinacaoNave.setAttribute('rotation', { x: 0, y: 0, z: roll });
+      }
+
+      requestAnimationFrame(animarNave);
+    }
+
+    requestAnimationFrame(animarNave);
+  </script>
 </body>
 </html>
-
