@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>Nave-Mãe UFO - Apresentação AR</title>
-  <script src="https://aframe.io"></script>
-  <script src="https://githack.com"></script>
+  <script src="https://aframe.io/releases/1.3.0/aframe.min.js"></script>
+  <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
 </head>
 
 <body style="margin: 0; overflow: hidden;">
@@ -26,13 +26,16 @@
     <a-camera gps-new-camera="gpsMinDistance: 5;" camera="far: 3000"></a-camera>
 
     <!-- Ponto GPS fixo no colégio (-4.837320, -37.772351) -->
+      <a-entity gps-new-entity-place="latitude:-4.837320; longitude:-37.772351;">
     
       
       <!-- Grupo principal controlado pelo cronograma de 3 minutos -->
-      
+      <a-entity id="nave-mae" position="0 125 0">
+
         
         <!-- Grupo de inclinação lateral -->
-        
+ <a-entity id="inclinacao-nave" rotation="0 0 0">
+       
           
           <!-- Modelo 3D -->
           <a-gltf-model
@@ -55,8 +58,9 @@
             material="shader: flat; opacity: 0.35; transparent: true; side: double"
             animation="property: material.opacity; from: 0.15; to: 0.45; dir: alternate; loop: true; dur: 1200"
           ></a-cone>
-
-        
+</a-entity>
+</a-entity>
+</a-entity>        
       
     
   </a-scene>
