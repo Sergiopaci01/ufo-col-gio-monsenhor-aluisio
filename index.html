@@ -10,9 +10,7 @@
 
 <body style="margin: 0; overflow: hidden;">
   <!-- Aviso na tela para confirmar que o site carregou -->
-  <div id="status-aviso" style="position: fixed; top: 10px; left: 10px; right: 10px; background: rgba(0,0,0,0.75); color: #00ff88; padding: 10px; font-family: sans-serif; font-size: 14px; border-radius: 8px; z-index: 9999; text-align: center;">
-    Iniciando câmera e GPS... Aponte para o Colégio Monsenhor Aluísio.
-  </div>
+  
 
   <a-scene
     vr-mode-ui="enabled: false"
@@ -30,7 +28,7 @@
     
       
       <!-- Grupo principal controlado pelo cronograma de 3 minutos -->
-      <a-entity id="nave-mae" position="0 85 0">
+      <a-entity id="nave-mae" position="0 200 0">
 
         
         <!-- Grupo de inclinação lateral -->
@@ -40,7 +38,7 @@
           <!-- Modelo 3D -->
           <a-gltf-model
             src="./ufo.glb"
-            scale="80 80 80"
+            scale="20 20 20"
             animation="property: rotation; to: 0 360 0; loop: true; dur: 6000; easing: linear"
           ></a-gltf-model>
 
@@ -79,7 +77,7 @@
       const tempoDecorrido = (agora - inicio) % CICLO_TOTAL;
 
       if (tempoDecorrido < TEMPO_PARADO) {
-        naveMae.setAttribute('position', { x: 0, y: 85, z: 0 });
+        naveMae.setAttribute('position', { x: 0, y: 200, z: 0 });
         inclinacaoNave.setAttribute('rotation', { x: 0, y: 0, z: 0 });
       } else {
         const t = (tempoDecorrido - TEMPO_PARADO) / TEMPO_MANOBRA;
@@ -87,7 +85,7 @@
 
         const x = Math.sin(angulo) * 300;
         const z = (Math.cos(angulo) - 1) * 150;
-        const y = 125 + Math.sin(angulo * 2) * 75;
+        const y = 280 + Math.sin(angulo * 2) * 75;
 
         naveMae.setAttribute('position', { x: x, y: y, z: z });
 
