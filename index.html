@@ -30,7 +30,7 @@
     
       
       <!-- Grupo principal controlado pelo cronograma de 3 minutos -->
-      <a-entity id="nave-mae" position="0 35 0">
+      <a-entity id="nave-mae" position="0 85 0">
 
         
         <!-- Grupo de inclinação lateral -->
@@ -79,7 +79,7 @@
       const tempoDecorrido = (agora - inicio) % CICLO_TOTAL;
 
       if (tempoDecorrido < TEMPO_PARADO) {
-        naveMae.setAttribute('position', { x: 0, y: 35, z: 0 });
+        naveMae.setAttribute('position', { x: 0, y: 85, z: 0 });
         inclinacaoNave.setAttribute('rotation', { x: 0, y: 0, z: 0 });
       } else {
         const t = (tempoDecorrido - TEMPO_PARADO) / TEMPO_MANOBRA;
